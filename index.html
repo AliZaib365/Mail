@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FLEX Model Section — Modern Replica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --muted: #6b7280;
+      --primary-500: #2563eb;
+      --primary-600: #1d4ed8;
+      --gradient-from: #3b82f6;
+      --gradient-to: #6366f1;
+      --gradient-hover: linear-gradient(90deg, #2563eb, #4f46e5);
+      --note-bg: #eff6ff;
+      --card-width: 540px;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 20px 40px -10px rgba(15, 23, 42, 0.15), 0 10px 15px -8px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      margin: 0;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Card container */
+    .card {
+      width: var(--card-width);
+      background: var(--bg);
+      padding: 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Decorative elements */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gradient-from), var(--gradient-to));
+    }
+
+    .corner-decoration {
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(99, 102, 241, 0.08));
+      z-index: 0;
+    }
+
+    /* Header with emoji + title */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .emoji-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--gradient-from), var(--gradient-to));
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+    }
+
+    .emoji {
+      font-size: 24px;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+    }
+
+    .title {
+      color: var(--primary-600);
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.3px;
+      background: linear-gradient(90deg, var(--primary-600), #4f46e5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Content text */
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .greeting {
+      margin: 16px 0 0 0;
+      font-weight: 600;
+      color: #374151;
+      font-size: 16px;
+    }
+
+    .lead {
+      margin: 14px 0 20px 0;
+      line-height: 1.6;
+      color: #4b5563;
+      font-size: 15px;
+    }
+
+    /* Note box with left accent */
+    .note {
+      background: var(--note-bg);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      position: relative;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.05);
+      border: 1px solid rgba(37, 99, 235, 0.1);
+      overflow: hidden;
+    }
+
+    .note::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--primary-500), #1e40af);
+      border-top-left-radius: 12px;
+      border-bottom-left-radius: 12px;
+    }
+
+    .note-icon {
+      margin-right: 12px;
+      color: var(--primary-500);
+      flex-shrink: 0;
+    }
+
+    .note-inner {
+      color: #1e3a8a;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .note strong {
+      color: #1e40af;
+    }
+
+    /* CTA button (pill) */
+    .actions {
+      margin-top: 12px;
+    }
+
+    .cta {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(90deg, var(--gradient-from), var(--gradient-to));
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.25);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta:hover {
+      background: var(--gradient-hover);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .cta:active {
+      transform: translateY(0);
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.7s ease;
+    }
+
+    .cta:hover::after {
+      left: 100%;
+    }
+
+    .button-icon {
+      font-size: 18px;
+    }
+
+    /* Feature highlights */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #4b5563;
+      border: 1px solid #e5e7eb;
+    }
+
+    .feature-icon {
+      color: var(--primary-500);
+      font-size: 14px;
+    }
+
+    /* Small responsive tweaks */
+    @media (max-width: 600px) {
+      .card {
+        width: 100%;
+        padding: 24px;
+      }
+      
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+      }
+      
+      .title {
+        font-size: 22px;
+      }
+      
+      .corner-decoration {
+        display: none;
+      }
+      
+      .features {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 20px;
+      }
+      
+      .note {
+        padding: 14px 16px;
+      }
+      
+      .cta {
+        width: 100%;
+        padding: 14px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="corner-decoration"></div>
+    
+    <header class="hero">
+      <div class="emoji-container">
+        <span class="emoji" aria-hidden="true">🚀</span>
+      </div>
+      <h1 class="title">FLEX Model is Live!</h1>
+    </header>
+
+    <div class="content">
+      <p class="greeting">Hi Manju,</p>
+
+      <p class="lead">
+        We've just rolled out our new <strong>FLEX model</strong>. Generate even better images with enhanced quality, faster processing, and more creative options starting today!
+      </p>
+
+      <div class="note" role="note" aria-label="Important note">
+        <div class="note-icon">📌</div>
+        <span class="note-inner"><strong>Note:</strong> Your daily image generation limit remains <strong>3 per day.</strong></span>
+      </div>
+
+      <div class="actions">
+        <button class="cta">
+          <span class="button-icon">✨</span>
+          Try the New Model
+        </button>
+      </div>
+      
+      <div class="features">
+        <div class="feature">
+          <span class="feature-icon">🎨</span>
+          <span>Enhanced Quality</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">⚡</span>
+          <span>Faster Processing</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🔄</span>
+          <span>More Creative Options</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
