@@ -144,6 +144,7 @@
 
     /* Note box with left accent */
     .note {
+        margin-top: 25px;
       background: var(--note-bg);
       border-radius: 12px;
       padding: 16px 18px;
@@ -185,6 +186,8 @@
 
     /* CTA button (pill) */
     .actions {
+    display: flex;
+    justify-content: center;
       margin-top: 12px;
     }
 
@@ -322,10 +325,7 @@
         We've just rolled out our new <strong>FLEX model</strong>. Generate even better images with enhanced quality, faster processing, and more creative options starting today!
       </p>
 
-      <div class="note" role="note" aria-label="Important note">
-        <div class="note-icon">📌</div>
-        <span class="note-inner"><strong>Note:</strong> Your daily image generation limit remains <strong>3 per day.</strong></span>
-      </div>
+   
 
       <div class="actions">
         <button class="cta">
@@ -333,21 +333,11 @@
           Try the New Model
         </button>
       </div>
-      
-      <div class="features">
-        <div class="feature">
-          <span class="feature-icon">🎨</span>
-          <span>Enhanced Quality</span>
-        </div>
-        <div class="feature">
-          <span class="feature-icon">⚡</span>
-          <span>Faster Processing</span>
-        </div>
-        <div class="feature">
-          <span class="feature-icon">🔄</span>
-          <span>More Creative Options</span>
-        </div>
+         <div class="note" role="note" aria-label="Important note">
+        <div class="note-icon">📌</div>
+        <span class="note-inner"><strong>Note:</strong> Your daily image generation limit remains <strong>3 per day.</strong></span>
       </div>
+      
     </div>
   </main>
 </body>
